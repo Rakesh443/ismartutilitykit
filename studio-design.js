@@ -25,8 +25,8 @@
       </div>
 
       <div class="pro-work-2">
-        <div id="dsStage" style="padding:28px;display:flex;flex-direction:column;gap:18px;justify-content:center;align-items:center;background:linear-gradient(135deg,#eef2ff,#fdf2f8)">
-          <div id="dsCard" style="width:min(440px,100%);padding:24px;display:flex;flex-direction:column;gap:14px">
+        <div id="dsStage" style="padding:32px;overflow:auto;min-height:0;display:flex;flex-direction:column;gap:20px;justify-content:center;align-items:center;background:linear-gradient(135deg,#eef2ff,#fdf2f8)">
+          <div id="dsCard" style="width:min(540px,94%);padding:28px;display:flex;flex-direction:column;gap:16px">
             <div style="display:flex;justify-content:space-between;align-items:center">
               <strong id="dsHead" style="font-size:22px;letter-spacing:-0.02em">Design System Card</strong>
               <span id="dsBadge" style="padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800">WCAG</span>
@@ -37,8 +37,8 @@
               <button type="button" id="dsBtn" style="padding:9px 16px;border:0;font-weight:800;font-size:13px;cursor:pointer">Action →</button>
             </div>
           </div>
-          <div style="width:min(440px,100%);display:flex;gap:0;border-radius:10px;overflow:hidden;border:1px solid rgba(0,0,0,0.12)" id="dsScale"></div>
-          <pre class="code-out mono" id="dsOut" style="width:min(440px,100%);max-height:150px;font-size:11px"></pre>
+          <div style="width:min(540px,94%);display:flex;gap:0;border-radius:10px;overflow:hidden;border:1px solid rgba(0,0,0,0.12)" id="dsScale"></div>
+          <pre class="code-out mono" id="dsOut" style="width:min(540px,94%);max-height:170px;font-size:11.5px"></pre>
         </div>
 
         <aside class="pro-panel">
@@ -71,6 +71,7 @@
           </div>
         </aside>
       </div>
+      <div class="pro-status"><span>Live CSS token stage · WCAG AA/AAA contrast &amp; 50–900 Tailwind scale</span><span>0 uploads</span></div>
     </div>`;
 
     const q = (s) => box.querySelector(s);
@@ -88,7 +89,7 @@
       else if (tok.surfaceMode === 'neu') surfCss = `background:#e5eaf0;box-shadow:${tok.shY}px ${tok.shY}px ${tok.shB}px #c3c8d0, -${tok.shY}px -${tok.shY}px ${tok.shB}px #fff;color:#0f172a;border:0;`;
       else if (tok.surfaceMode === 'brutal') surfCss = `background:${surfHex};border:3px solid #111;box-shadow:${Math.max(3, Math.round(tok.shY / 2))}px ${Math.max(3, Math.round(tok.shY / 2))}px 0 #111;color:${txtHex};`;
       else surfCss = `background:${surfHex};border:1px solid rgba(100,116,139,0.22);box-shadow:0 ${tok.shY}px ${tok.shB}px rgba(15,23,42,${dark ? 0.45 : tok.shA});color:${txtHex};`;
-      card.setAttribute('style', `width:min(440px,100%);padding:24px;display:flex;flex-direction:column;gap:14px;border-radius:${tok.radius}px;${surfCss}`);
+      card.setAttribute('style', `width:min(540px,94%);padding:28px;display:flex;flex-direction:column;gap:16px;border-radius:${tok.radius}px;${surfCss}`);
       q('#dsHead').style.fontSize = `${(16 * tok.fontScale * tok.fontScale).toFixed(1)}px`;
       q('#dsBtn').setAttribute('style', `padding:9px 16px;border:0;font-weight:800;font-size:13px;cursor:pointer;border-radius:${Math.max(2, tok.radius - 4)}px;background:${tok.primary};color:${contrast(tok.primary, '#ffffff') >= 4.5 ? '#ffffff' : '#111111'}`);
       q('#dsInp').style.borderRadius = `${Math.max(2, tok.radius - 4)}px`;

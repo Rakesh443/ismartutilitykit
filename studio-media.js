@@ -26,17 +26,17 @@
       </div>
 
       <div class="pro-work-2">
-        <div style="display:flex;flex-direction:column;gap:10px;padding:14px;background:var(--paper-2);align-items:center;justify-content:center">
+        <div class="pro-video-stage">
           <video id="vpVid" class="hidden" playsinline muted loop crossorigin="anonymous"></video>
-          <canvas id="vpCv" width="760" height="428" style="max-width:100%;border-radius:10px;box-shadow:var(--sh);background:#0f172a"></canvas>
-          <div style="width:100%;max-width:760px;display:flex;flex-direction:column;gap:6px">
-            <input type="range" id="vpScrub" min="0" max="4" step="0.04" value="0" style="width:100%;accent-color:var(--accent)">
+          <canvas id="vpCv" width="960" height="540" style="width:100%;max-width:960px;max-height:calc(100vh - 280px);object-fit:contain;border-radius:12px;box-shadow:0 12px 36px rgba(0,0,0,0.45);background:#020617"></canvas>
+          <div style="width:100%;max-width:960px;display:flex;flex-direction:column;gap:8px;padding:10px 14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px">
+            <input type="range" id="vpScrub" min="0" max="4" step="0.04" value="0" style="width:100%;accent-color:#facc15">
             <div class="toolbar" style="justify-content:space-between">
-              <div class="toolbar">
+              <div class="toolbar" style="gap:10px">
                 <span class="small muted">Filters:</span>
-                <label class="small">Bright <input type="range" id="vpBr" min="40" max="180" value="100" style="width:65px"></label>
-                <label class="small">Contrast <input type="range" id="vpCt" min="40" max="180" value="100" style="width:65px"></label>
-                <label class="small">Sat <input type="range" id="vpSa" min="0" max="200" value="100" style="width:65px"></label>
+                <label class="small">Bright <input type="range" id="vpBr" min="40" max="180" value="100" style="width:76px;vertical-align:middle"></label>
+                <label class="small">Contrast <input type="range" id="vpCt" min="40" max="180" value="100" style="width:76px;vertical-align:middle"></label>
+                <label class="small">Sat <input type="range" id="vpSa" min="0" max="200" value="100" style="width:76px;vertical-align:middle"></label>
                 <label class="check-row small"><input type="checkbox" id="vpFlip">Flip</label>
                 <label class="check-row small"><input type="checkbox" id="vpStamp" checked>Timecode</label>
               </div>

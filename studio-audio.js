@@ -124,16 +124,20 @@
       </div>
 
       <div class="pro-work-2">
-        <div style="display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--paper-2);min-width:0">
-          <div style="position:relative;border:1px solid var(--edge-strong);border-radius:10px;overflow:hidden;background:#0f172a">
-            <canvas id="asWave" width="840" height="190" style="width:100%;display:block;cursor:text;touch-action:none"></canvas>
+        <div class="pro-audio-stage">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700">
+            <span>Waveform Timeline <span class="muted" style="font-weight:500">(drag to select region)</span></span>
+            <span class="mono muted" id="asLoud">Peak: -0.0 dB · RMS: -0.0 dB</span>
+          </div>
+          <div class="pro-audio-box" style="flex:1.25;min-height:190px;display:flex">
+            <canvas id="asWave" width="1080" height="240" style="width:100%;height:100%;display:block;cursor:text;touch-action:none"></canvas>
           </div>
           <div style="display:flex;justify-content:space-between;font-size:11px" class="mono muted">
             <span id="asSelInfo">Selection: 0.00s → 3.00s (drag waveform to select)</span>
-            <span id="asLoud">Peak: -0.0 dB · RMS: -0.0 dB</span>
+            <span>Frequency Spectrogram</span>
           </div>
-          <div style="border:1px solid var(--edge);border-radius:10px;overflow:hidden;background:#0f172a">
-            <canvas id="asSpec" width="840" height="145" style="width:100%;display:block"></canvas>
+          <div class="pro-audio-box" style="flex:1;min-height:150px;display:flex">
+            <canvas id="asSpec" width="1080" height="190" style="width:100%;height:100%;display:block"></canvas>
           </div>
           <div class="small muted">Color spectrogram waterfall (bottom: low bass Hz → top: crisp treble Hz). All DSP runs via Web Audio API offline.</div>
         </div>

@@ -17,7 +17,8 @@
           ${[['pipeline','Transform Pipeline'],['regex','Regex Lab'],['jwt','JWT + Verify'],['hash','Hash & HMAC'],['encode','Encoding Matrix'],['ids','IDs & Cron']].map(([id, l]) => `<button type="button" class="wb-tab${tab === id ? ' active' : ''}" data-dt="${id}">${l}</button>`).join('')}
         </div>
       </div>
-      <div id="dvBody" style="padding:14px;flex:1;min-height:480px"></div>
+      <div id="dvBody" style="padding:16px;flex:1 1 0;min-height:0;overflow:auto"></div>
+      <div class="pro-status"><span>Developer Workbench Pro · chainable transforms, Regex, JWT HS256, Hash/HMAC, UUID/Cron</span><span>100% offline</span></div>
     </div>`;
 
     const q = (s) => box.querySelector(s);

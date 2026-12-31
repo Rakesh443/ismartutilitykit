@@ -79,7 +79,8 @@
         <span class="mono small muted" id="dspCount" style="margin-left:auto"></span>
       </div>
 
-      <div id="dspBody" style="padding:12px;flex:1;overflow:auto;min-height:460px"></div>
+      <div id="dspBody" style="padding:12px;flex:1 1 0;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px"></div>
+      <div class="pro-status"><span>Excel-style offline grid · click headers to sort · edits stay strictly in RAM</span><span>0 uploads</span></div>
     </div>`;
 
     const q = (s) => box.querySelector(s);
@@ -112,7 +113,7 @@
 
       if (tab === 'grid') {
         const vis = filteredRows();
-        body.innerHTML = `<div class="data-table-wrap" style="max-height:540px;overflow:auto">
+        body.innerHTML = `<div class="data-table-wrap" style="flex:1;min-height:0;overflow:auto">
           <table class="data-table">
             <thead><tr><th>#</th>${hdr.map((h, ci) => `<th data-sc="${ci}">${esc(h)} <span class="badge-pill" style="font-size:9px;padding:1px 4px">${colType(ci)}</span>${sortCol === ci ? (sortAsc ? ' ↑' : ' ↓') : ''}</th>`).join('')}<th></th></tr></thead>
             <tbody>${vis.map(({ r, idx }) => `<tr><td class="mono small muted">${idx + 1}</td>${hdr.map((_, ci) => `<td style="padding:0"><input class="pro-cell-inp" data-r="${idx}" data-c="${ci}" value="${esc(r[ci] ?? '')}"></td>`).join('')}<td><button type="button" class="api-x-btn" data-dr="${idx}">×</button></td></tr>`).join('')}</tbody>

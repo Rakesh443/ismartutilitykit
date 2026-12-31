@@ -16,7 +16,7 @@
           ${[['aes','AES-256 Vault'],['keys','Sign & Keys'],['hash','Hash Verify'],['pass','Passwords'],['redact','PII Redact'],['file','File Lab']].map(([id, l]) => `<button type="button" class="wb-tab${tab === id ? ' active' : ''}" data-st="${id}">${l}</button>`).join('')}
         </div>
       </div>
-      <div id="sfBody" style="padding:14px;flex:1;min-height:460px"></div>
+      <div id="sfBody" style="padding:16px;flex:1 1 0;min-height:0;overflow:auto"></div>
       <div class="pro-status"><span>🟢 Native Web Crypto API · keys &amp; plaintext stay strictly in browser RAM</span><span>0 uploads</span></div>
     </div>`;
 

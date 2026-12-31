@@ -35,7 +35,8 @@
       <div class="pro-subbar" id="pwTabs">
         ${[['overview','Session & Quick Actions'],['stamp','Watermark & Numbers'],['organize','Rotate / Reverse / Extract'],['meta','Metadata & Clean'],['export','Images / Text']].map(([id, l]) => `<button type="button" class="wb-tab${tab === id ? ' active' : ''}" data-wt="${id}">${l}</button>`).join('')}
       </div>
-      <div id="pwBody" style="padding:16px;flex:1;min-height:420px"></div>
+      <div id="pwBody" style="padding:18px;flex:1 1 0;min-height:0;overflow:auto"></div>
+      <div class="pro-status"><span>One persistent PDF session · chain Stamp, Rotate, Scrub, Extract &amp; Protect without re-uploading</span><span>100% offline</span></div>
     </div>`;
 
     const q = (s) => box.querySelector(s);

@@ -1,4 +1,4 @@
-/* iSmartUtilityKit v4.0 — Catalog, 12 categories, 158 working offline tools incl. 8 All-in-One Pro Workbenches */
+/* iSmartUtilityKit v4.0 — Catalog, 12 categories, 160 working offline tools incl. 8 All-in-One Pro Workbenches, HTML Page Builder & HTML File Editor */
 window.PK_DATA = (() => {
   'use strict';
 
@@ -8,7 +8,7 @@ window.PK_DATA = (() => {
     { id: 'data', name: 'Data', color: 'var(--acid)', desc: 'Data Studio Pro (Excel-style), JSON/CSV/XML/YAML, pivot, join & GeoJSON', icon: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>' },
     { id: 'developer', name: 'Developer', color: 'var(--lavender)', desc: 'Dev Workbench Pro, REST/SOAP API, Regex, minify, JWT, Cron & diffs', icon: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>' },
     { id: 'text', name: 'Text', color: 'var(--yellow)', desc: 'Word (.docx), Notespad, EPUB Reader, Markdown, Case/Line & Mind Map', icon: '<path d="M4 7V4h16v3"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>' },
-    { id: 'design', name: 'Design', color: 'var(--pink)', desc: 'Design & CSS Studio Pro, Whiteboard, Visio, Sticky, Color/CVD & SVG', icon: '<circle cx="13.5" cy="6.5" r="0.8"/><circle cx="17.5" cy="10.5" r="0.8"/><circle cx="8.5" cy="7.5" r="0.8"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c1.1 0 2-.9 2-2v-1c0-.5.2-1 .6-1.4s.9-.6 1.4-.6h2c2.2 0 4-1.8 4-4 0-5.5-4.5-10-10-10z"/>' },
+    { id: 'design', name: 'Design', color: 'var(--pink)', desc: 'HTML Page Builder (44 blocks, 12 templates), HTML File Editor, Design Pro, Whiteboard & Visio', icon: '<circle cx="13.5" cy="6.5" r="0.8"/><circle cx="17.5" cy="10.5" r="0.8"/><circle cx="8.5" cy="7.5" r="0.8"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c1.1 0 2-.9 2-2v-1c0-.5.2-1 .6-1.4s.9-.6 1.4-.6h2c2.2 0 4-1.8 4-4 0-5.5-4.5-10-10-10z"/>' },
     { id: 'files', name: 'Files', color: 'var(--mint)', desc: 'ZIP creator, bulk renamer, hex viewer, batch images & duplicate finder', icon: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>' },
     { id: 'utilities', name: 'Utilities', color: 'var(--orange)', desc: 'QR, barcodes, units, age/date diff, timezones, Pomodoro, SIP & calc', icon: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>' },
     { id: 'business', name: 'Business', color: 'var(--tan)', desc: 'Invoices, quotes, POs, payslips, GST, EMI, ROI/ROAS/CTR & CRM', icon: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>' },
@@ -119,7 +119,9 @@ window.PK_DATA = (() => {
     { id: 'text-extractor', name: 'Text Analyzer & Extractor', cat: 'text', desc: 'Reading/speaking time, stats & extract URLs, emails, #hashtags, @mentions & IPs.', accepts: ['text'] },
     { id: 'text-cleaner', name: 'Text Cleaner & Counter', cat: 'text', desc: 'Change case, deduplicate, sort lines, strip blanks, and live word stats.', accepts: ['text'] },
 
-    // Design (13)
+    // Design (15)
+    { id: 'html-builder', name: 'HTML Page Builder & Generator ★', cat: 'design', desc: 'Drag-and-drop canvas (Flow or Free X/Y) with 44 components, 12 templates, 8 themes, saved snippets, SEO/OG meta, sandboxed preview & .html / .zip export.', accepts: [], featured: true },
+    { id: 'html-editor', name: 'HTML File Editor & Visual Studio ★', cat: 'design', desc: 'Upload any .html/.htm file to edit visually or in Split/Code view: click-to-edit DOM tree, live :root CSS vars, global color swap, 44-block injector, Find/Replace, SEO audit & .html / .zip export.', accepts: ['text'], featured: true },
     { id: 'design-css-pro', name: 'Design & CSS Studio Pro ★', cat: 'design', desc: 'Live UI component stage with color tokens, WCAG AA/AAA, 50–900 Tailwind scale, Glass/Neu/Brutalism/Elevated surfaces, shadows, radius, type ratio & CSS/Tailwind export.', accepts: [], featured: true },
     { id: 'whiteboard-studio', name: 'Whiteboard Studio', cat: 'design', desc: 'Clean freehand whiteboard (Pen, Highlighter, Stickies, Text, Focus Mode) with Save, Drafts, Export & Import.', accepts: [], featured: true },
     { id: 'visio-studio', name: 'Visio & Flowchart Studio', cat: 'design', desc: '19 Visio & cloud architecture stencils, smart elbow connectors, swimlanes, Save/Drafts & full SVG/PDF export.', accepts: [], featured: true },
@@ -216,6 +218,8 @@ window.PK_DATA = (() => {
   ];
 
   const COMMON_TASKS = [
+    { label: 'HTML Page Builder ★', tool: 'html-builder' },
+    { label: 'HTML File Editor ★', tool: 'html-editor' },
     { label: 'Photo Studio Pro ★', tool: 'photo-studio-pro' },
     { label: 'Audio Studio Pro (DAW) ★', tool: 'audio-studio-pro' },
     { label: 'Video & GIF Studio Pro ★', tool: 'media-video-pro' },
@@ -225,16 +229,14 @@ window.PK_DATA = (() => {
     { label: 'Security Vault Pro ★', tool: 'security-files-pro' },
     { label: 'PDF Master Workbench ★', tool: 'pdf-workbench' },
     { label: 'PDF Editor Studio', tool: 'pdf-editor' },
-    { label: 'Compare Two PDFs', tool: 'pdf-compare' },
-    { label: 'Read Offline EPUB', tool: 'epub-reader' },
-    { label: 'Word Studio (.docx)', tool: 'word-processor' }
+    { label: 'Compare Two PDFs', tool: 'pdf-compare' }
   ];
 
   const FAQS = [
-    { q: 'What are the 8 new Pro Studio Workbenches in v4.0?', a: 'Instead of jumping between dozens of tiny basic tools, iSmartUtilityKit v4.0 adds 8 full desktop-class All-in-One Studios while keeping all 150 original tools intact: Photo & Image Studio Pro (Photoshop-style layers/blend/curves/histogram/export), Audio Studio Pro (Audacity-style waveform edit/5-band EQ/reverb/echo/spectrogram), Video & GIF Studio Pro (trim/filters/contact sheet/GIF/ZIP/audio), Data & Spreadsheet Studio Pro (editable grid/pivot/5 charts/stats/10-format convert), Developer Workbench Pro (pipeline/regex/JWT+HS256/hash/encode/UUID), Design & CSS Studio Pro (live component stage/WCAG/50–900/Glass/Neu/Brutalism), Security & File Lab Pro (AES-256/ECDSA sign+verify/SHA/passwords/PII/hex), and PDF Master Workbench (one persistent PDF session across tools).' },
+    { q: 'What are the 8 new Pro Studio Workbenches in v4.0?', a: 'Instead of jumping between dozens of tiny basic tools, iSmartUtilityKit v4.0 adds 8 full desktop-class All-in-One Studios while keeping all 150 original tools intact: Photo & Image Studio Pro (Photoshop-style layers/blend/curves/histogram/export), Audio Studio Pro (Audacity-style waveform edit/5-band EQ/reverb/echo/spectrogram), Video & GIF Studio Pro (trim/filters/contact sheet/GIF/ZIP/audio), Data & Spreadsheet Studio Pro (editable grid/pivot/5 charts/stats/10-format convert), Developer Workbench Pro (pipeline/regex/JWT+HS256/hash/encode/UUID), Design & CSS Studio Pro (live component stage/WCAG/50–900/Glass/Neu/Brutalism), Security & File Lab Pro (AES-256/ECDSA sign+verify/SHA/passwords/PII/hex), and PDF Master Workbench (one persistent PDF session across tools) — plus the drag-and-drop HTML Page Builder (44 blocks, 12 templates) & HTML File Editor Studio.' },
     { q: 'How do Protect PDF and Unlock PDF work offline?', a: 'Protect PDF uses pure-JS ISO 32000-1 Standard Security (/V 2 /R 3, RC4-128) with separate User & Owner passwords and print/copy/modify/form permissions. Unlock PDF performs lossless structural RC4 decryption (preserving vector text & layout) when given the valid password, and automatically falls back to high-DPI pdf.js render-rebuild for AES-128/256 PDFs. It never cracks or bypasses unknown passwords.' },
     { q: 'Does Word Studio support real Microsoft Word (.docx) files?', a: 'Yes! Word / Document Studio uses the vendored offline JSZip library to both export valid OOXML .docx files and import .docx files locally—plus Print-to-PDF, PDF download, HTML, RTF, Markdown & TXT.' },
-    { q: 'Are my files, photos, audio, keys, or documents uploaded anywhere?', a: 'No. All 158 tools run 100% locally in your browser memory and localStorage with zero backend servers and zero runtime CDN dependencies.' }
+    { q: 'Are my files, photos, audio, keys, or documents uploaded anywhere?', a: 'No. All 160 tools run 100% locally in your browser memory and localStorage with zero backend servers and zero runtime CDN dependencies.' }
   ];
 
   const I18N = {

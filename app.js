@@ -124,6 +124,7 @@
     else if (mime.startsWith('audio/') || /\.(mp3|wav|ogg|m4a|flac)$/i.test(name)) target = 'audio-inspector';
     else if (mime.startsWith('video/') || /\.(mp4|webm|mov|m4v|ogv)$/i.test(name)) target = 'video-frames';
     else if (name.endsWith('.docx')) { state.handoff = null; target = 'word-processor'; }
+    else if (/\.(html?|xhtml)$/i.test(name) || mime === 'text/html') target = 'html-editor';
     else if (/\.(txt|log|eml)$/i.test(name)) target = 'notes-pad';
 
     state.pendingFile = file;
@@ -264,7 +265,7 @@
             <span>🚀</span>
             <span><strong>iSmartUtilityKit v4.0</strong> — launched <strong>8 desktop-class All-in-One Pro Studios</strong> (Photoshop-style <strong>Photo Studio Pro</strong>, Audacity-style <strong>Audio Studio Pro</strong>, <strong>Video &amp; GIF Pro</strong>, Excel-style <strong>Data Studio Pro</strong>, <strong>Dev Workbench Pro</strong>, <strong>Design &amp; CSS Pro</strong>, <strong>Security Vault Pro</strong> &amp; <strong>PDF Master Workbench</strong>) — while keeping all 150 single-purpose tools intact!</span>
           </div>
-          <div class="hero-brand-line">iSmartUtilityKit. <span class="badge-pill badge-yellow">v4.0 · 158 offline tools</span></div>
+          <div class="hero-brand-line">iSmartUtilityKit. <span class="badge-pill badge-yellow">v4.0 · 160 offline tools</span></div>
           <h1 class="hero-h1">${esc(t.heroTitle)}</h1>
           <div class="hero-subline">${esc(t.heroRight)} <span class="hl-yellow">${esc(t.heroWord)}</span></div>
           <p class="hero-copy">${esc(t.heroCopy)}</p>
@@ -425,41 +426,90 @@
     box.querySelector('#dirFilter').oninput = draw; draw();
   }
 
+  const PRO_STUDIO_IDS = new Set([
+    'photo-studio-pro', 'audio-studio-pro', 'media-video-pro',
+    'data-studio-pro', 'dev-studio-pro', 'design-css-pro',
+    'security-files-pro', 'pdf-workbench', 'pdf-editor',
+    'html-builder', 'html-editor', 'api-tester',
+    'word-processor', 'notes-pad', 'whiteboard-studio',
+    'visio-studio', 'sticky-board', 'visual-mindmap',
+    'org-chart-studio', 'media-recorder'
+  ]);
+
+  let toolFullscreen = false;
+  let currentToolIsPro = false;
+
+  function setToolFullscreen(on) {
+    toolFullscreen = !!on;
+    document.body.classList.toggle('tool-fullscreen', toolFullscreen);
+    const tbBtn = $('tbFsBtn'), tbIco = $('tbFsIco'), tbLbl = $('tbFsLbl');
+    if (tbBtn) tbBtn.classList.toggle('active', toolFullscreen);
+    if (tbIco) tbIco.textContent = toolFullscreen ? '⤢' : '⛶';
+    if (tbLbl) tbLbl.textContent = toolFullscreen ? 'Exit Full' : 'Full Screen';
+    const hdBtn = document.getElementById('toolFsBtn');
+    if (hdBtn) {
+      hdBtn.classList.toggle('btn-dark', toolFullscreen);
+      hdBtn.textContent = toolFullscreen ? '⤢ Exit Full Screen' : '⛶ Full Screen';
+    }
+    if (toolFullscreen && document.activeElement === hdBtn) tbBtn?.focus({ preventScroll: true });
+  }
+
+  function toggleToolFullscreen(force) {
+    if (!document.body.classList.contains('tool-route')) return;
+    setToolFullscreen(typeof force === 'boolean' ? force : !toolFullscreen);
+  }
+
+  window.PK_SHELL = { toggleToolFullscreen, isFullscreen: () => toolFullscreen };
+
   function renderToolPage(box, toolId) {
     const tool = D.toolById(toolId);
     if (!tool) { navigate('#/tools'); return; }
     const cat = D.catById(tool.cat);
     const isFav = state.favs.includes(tool.id);
+    const isPro = PRO_STUDIO_IDS.has(tool.id);
+    const isStarPro = tool.id.endsWith('-pro') || tool.id === 'pdf-workbench' || tool.id === 'pdf-editor' || tool.id === 'html-builder' || tool.id === 'html-editor';
     const related = D.toolsInCat(tool.cat).filter((x) => x.id !== tool.id);
+    currentToolIsPro = isPro;
     recordRecent(tool.id);
 
-    $('tbCrumb').innerHTML = `<a href="#/cat/${cat.id}" class="inline-link">${esc(catLabel(cat.id))}</a><span class="tb-sep">/</span><strong>${esc(tool.name)}</strong>`;
+    document.body.classList.add('tool-route');
+    document.body.classList.toggle('pro-tool-route', isPro);
+    if (isPro && window.innerWidth >= 860) $('shell').classList.add('pro-auto-rail');
+    else $('shell').classList.remove('pro-auto-rail');
+    const tbFs = $('tbFsBtn'); if (tbFs) tbFs.classList.remove('hidden');
+    setToolFullscreen(toolFullscreen);
 
-    box.innerHTML = `<div class="page-wrap studio-shell">
-      <div class="studio-head">
-        <div style="display:flex;align-items:center;gap:12px">
-          ${catTileHtml(cat.id, true)}
-          <div><h1>${esc(tool.name)}</h1><p>${esc(tool.desc)}</p></div>
+    $('tbCrumb').innerHTML = `<a href="#/cat/${cat.id}" class="inline-link">${esc(catLabel(cat.id))}</a><span class="tb-sep">/</span><strong>${esc(tool.name)}</strong>${isStarPro ? '<span class="pro-card-badge" style="margin-left:4px">PRO</span>' : ''}`;
+
+    box.innerHTML = `<div class="page-wrap studio-shell tool-page-wrap${isPro ? ' is-pro-wrap' : ''}">
+      <div class="studio-head studio-head-compact">
+        <div class="studio-head-info" title="${esc(tool.desc)}">
+          ${catTileHtml(cat.id)}
+          <h1>${esc(tool.name)}</h1>
+          ${isStarPro ? '<span class="pro-card-badge">PRO WORKBENCH</span>' : ''}
+          <span class="studio-head-desc">${esc(tool.desc)}</span>
         </div>
-        <div class="toolbar">
+        <div class="toolbar" style="flex-shrink:0;gap:6px">
           ${tool.cat === 'business' ? '<a href="#/hub" class="btn btn-sm">Business Hub</a>' : ''}
-          <button type="button" class="btn btn-sm" id="favStarBtn">${isFav ? '★ Favorited' : '☆ Favorite'}</button>
+          <button type="button" class="btn btn-sm" id="toolFsBtn" title="Full-Screen Workspace (Alt+F · Esc exits)">${toolFullscreen ? '⤢ Exit Full Screen' : '⛶ Full Screen'}</button>
+          <button type="button" class="btn btn-sm" id="favStarBtn">${isFav ? '★ Saved' : '☆ Favorite'}</button>
           <a href="#/cat/${cat.id}" class="btn btn-sm">More ${esc(catLabel(cat.id))}</a>
         </div>
       </div>
       <div id="toolMount"></div>
-      <div class="status-bar"><span>🟢 Runs locally in this browser · nothing uploaded</span><span>Category: ${esc(catLabel(cat.id))}</span></div>
-      ${related.length ? `<section><div class="sec-head"><h2 style="font-size:17px">Related in ${esc(catLabel(cat.id))}</h2></div><div class="showcase-tools">${related.map((r) => `<a href="#/tool/${r.id}" class="tool-card" style="--cat:${cat.color}"><strong>${esc(r.name)}</strong><p>${esc(r.desc)}</p></a>`).join('')}</div></section>` : ''}
+      <div class="status-bar tool-global-foot"><span>🟢 Runs locally in this browser · nothing uploaded</span><span>Category: ${esc(catLabel(cat.id))} · Press <kbd class="kbd">Alt</kbd>+<kbd class="kbd">F</kbd> for Full Screen</span></div>
+      ${related.length ? `<section class="tool-related-sec"><div class="sec-head"><h2 style="font-size:16px">Related in ${esc(catLabel(cat.id))}</h2></div><div class="showcase-tools">${related.map((r) => `<a href="#/tool/${r.id}" class="tool-card" style="--cat:${cat.color}"><strong>${esc(r.name)}</strong><p>${esc(r.desc)}</p></a>`).join('')}</div></section>` : ''}
     </div>`;
 
     box.querySelector('#favStarBtn').onclick = () => toggleFav(tool.id);
+    box.querySelector('#toolFsBtn').onclick = () => toggleToolFullscreen();
 
     const droppedFile = state.pendingFile; state.pendingFile = null;
     const handoff = state.handoff; state.handoff = null;
     const mount = box.querySelector('#toolMount');
     const runner = T[tool.id];
     if (runner) {
-      runner(mount, { toast, downloadBlob, downloadText, esc, fmtBytes, droppedFile, handoff, sendTo, navigate });
+      runner(mount, { toast, downloadBlob, downloadText, esc, fmtBytes, droppedFile, handoff, sendTo, navigate, toggleFullscreen: toggleToolFullscreen });
     } else {
       mount.innerHTML = '<div class="studio-card">Studio not found.</div>';
     }
@@ -544,6 +594,13 @@
     const box = $('viewContainer');
     $('sidebar').classList.remove('mobile-open');
     $('sbBackdrop').classList.add('hidden');
+    if (parts[0] !== 'tool') {
+      currentToolIsPro = false;
+      document.body.classList.remove('tool-route', 'pro-tool-route');
+      $('shell').classList.remove('pro-auto-rail');
+      setToolFullscreen(false);
+      const tbFs = $('tbFsBtn'); if (tbFs) tbFs.classList.add('hidden');
+    }
 
     if (parts.length === 0) {
       $('tbCrumb').innerHTML = `<strong>Dashboard</strong><span class="tb-sep">|</span><span class="small"><kbd class="kbd">Ctrl</kbd> <kbd class="kbd">K</kbd> search · <kbd class="kbd">?</kbd> keys</span>`;
@@ -606,6 +663,8 @@
       { kind: 'action', name: 'New Word Document (.docx)', desc: 'Rich editor with tables, Outline, headers/footers & .docx export', tag: 'Action', run: () => navigate('#/tool/word-processor') },
       { kind: 'action', name: 'New Note (Notespad)', desc: 'Fast offline Notepad with tags, pin, Checklist & PDF export', tag: 'Action', run: () => navigate('#/tool/notes-pad') },
       { kind: 'action', name: 'New API Request (REST / SOAP)', desc: 'Open HTTP/REST/SOAP client with WSDL parser, Tests & Mock Echo', tag: 'Action', run: () => navigate('#/tool/api-tester') },
+      { kind: 'action', name: 'New HTML Page (Canvas Builder)', desc: 'Drag-and-drop 44 components & 12 templates in Flow or Free Canvas', tag: 'Action', run: () => navigate('#/tool/html-builder') },
+      { kind: 'action', name: 'Upload & Edit HTML File', desc: 'Open HTML File Editor (Split/Visual/Code, DOM, CSS vars, SEO audit)', tag: 'Action', run: () => navigate('#/tool/html-editor') },
       { kind: 'action', name: 'New Whiteboard', desc: 'Open clean freehand whiteboard with Save, Drafts & Focus Mode', tag: 'Action', run: () => navigate('#/tool/whiteboard-studio') },
       { kind: 'action', name: 'New Visio Flowchart / Architecture', desc: '19 stencils, smart elbow connectors, swimlanes & SVG/PDF', tag: 'Action', run: () => navigate('#/tool/visio-studio') },
       { kind: 'action', name: 'New Sticky / Retro / SWOT Board', desc: 'Pastel sticky notes, stickers, Retro & SWOT matrices', tag: 'Action', run: () => navigate('#/tool/sticky-board') },
@@ -660,10 +719,20 @@
     document.addEventListener('click', (e) => { if (!e.target.closest('.pop-wrap')) { $('langPopover').classList.add('hidden'); $('localPopover').classList.add('hidden'); } });
 
     $('themeBtn').onclick = () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    if ($('tbFsBtn')) $('tbFsBtn').onclick = () => toggleToolFullscreen();
     $('kbHelpBtn').onclick = openKb;
     $('kbCloseBtn').onclick = closeKb;
     $('kbBackdrop').onclick = (e) => { if (e.target === $('kbBackdrop')) closeKb(); };
-    $('sbCollapseBtn').onclick = () => { state.collapsed = !state.collapsed; save(KEYS.collapsed, state.collapsed); $('shell').classList.toggle('collapsed', state.collapsed); };
+    $('sbCollapseBtn').onclick = () => {
+      if ($('shell').classList.contains('pro-auto-rail')) {
+        $('shell').classList.remove('pro-auto-rail');
+        state.collapsed = false;
+      } else {
+        state.collapsed = !state.collapsed;
+      }
+      save(KEYS.collapsed, state.collapsed);
+      $('shell').classList.toggle('collapsed', state.collapsed);
+    };
     $('mobileNavBtn').onclick = () => { $('sidebar').classList.add('mobile-open'); $('sbBackdrop').classList.remove('hidden'); };
     $('sbBackdrop').onclick = () => { $('sidebar').classList.remove('mobile-open'); $('sbBackdrop').classList.add('hidden'); };
 
@@ -674,10 +743,16 @@
       const inInput = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '');
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); return; }
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'l') { e.preventDefault(); applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); return; }
+      if (e.altKey && e.key.toLowerCase() === 'f') { e.preventDefault(); toggleToolFullscreen(); return; }
       if (e.altKey && e.key.toLowerCase() === 'h') { e.preventDefault(); navigate('#/'); return; }
       if (e.altKey && e.key.toLowerCase() === 'b') { e.preventDefault(); navigate('#/hub'); return; }
       if (e.key === '?' && !inInput) { e.preventDefault(); if ($('kbBackdrop').classList.contains('hidden')) openKb(); else closeKb(); return; }
-      if (e.key === 'Escape') { closeCmd(); closeKb(); $('langPopover').classList.add('hidden'); $('localPopover').classList.add('hidden'); return; }
+      if (e.key === 'Escape') {
+        const hadOverlay = !$('cmdBackdrop').classList.contains('hidden') || !$('kbBackdrop').classList.contains('hidden') || !$('langPopover').classList.contains('hidden') || !$('localPopover').classList.contains('hidden') || !!document.querySelector('.pro-modal-bg,.ped-modal-backdrop,.is-expanded');
+        closeCmd(); closeKb(); $('langPopover').classList.add('hidden'); $('localPopover').classList.add('hidden');
+        if (!hadOverlay && toolFullscreen) toggleToolFullscreen(false);
+        return;
+      }
       if ($('cmdBackdrop').classList.contains('hidden')) return;
       if (e.key === 'ArrowDown') { e.preventDefault(); state.cmdIdx = Math.min(state.cmdItems.length - 1, state.cmdIdx + 1); renderCmd(); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); state.cmdIdx = Math.max(0, state.cmdIdx - 1); renderCmd(); }

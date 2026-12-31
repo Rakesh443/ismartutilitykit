@@ -1,24 +1,30 @@
-# iSmartUtilityKit v3.2
+# iSmartUtilityKit v4.0
 
-An all-in-one, privacy-first, **100% offline browser utility suite** featuring **105 working client-side tools across 12 categories** — zero backend servers, zero file uploads, zero tracking, and zero runtime CDN dependencies.
+An all-in-one, privacy-first, **100% offline browser utility suite** featuring **158 working client-side tools across 12 categories** — including **8 desktop-class All-in-One Pro Studio Workbenches** alongside all 150 focused single-purpose tools. Zero backend servers, zero file uploads, zero tracking, and zero runtime CDN dependencies.
 
-## Highlights
+## 8 All-in-One Pro Studio Workbenches (v4.0)
 
-- **PDF Security & Studio (13 tools):**
-  - **Protect PDF (`pdf-protect`)** — pure-JS ISO 32000-1 Standard Security (`RC4-128`, `/V 2 /R 3`) with separate User & Owner passwords and print/copy/form/modify permissions.
-  - **Unlock PDF (`pdf-unlock`)** — lossless structural RC4 decrypt (vector text & layout preserved) using the authorized password, plus high-DPI `pdf.js` render-rebuild fallback for AES-128/256 PDFs.
-  - PDF Studio & Editor, Merge, Split, Compress, Page Numbers & Headers, Form Filler, PDF → JPG/PNG, Images → PDF, Viewer & Text Extractor, Watermark & Rotate, Quick Sign.
-- **Word & Notespad Studio (`Text`, 10 tools):**
-  - **Word / Document Studio (`word-processor`)** — ribbon toolbar, tables, live Outline, headers/footers, watermark, drafts, HTML sanitizer, Print/PDF, RTF/MD/HTML/TXT, and **real OOXML `.docx` import & export** via vendored `JSZip`.
-  - **Notespad Studio (`notes-pad`)** — multi-note sidebar, tags, pin, Checklist mode, Find & Replace, `F5` timestamp stamp, Focus mode, JSON backup/import, and `.pdf`/`.md`/`.html`/`.txt` export.
-  - Markdown Editor, Visual Mind Map Canvas, Outline → Mind Map, Markdown Slide Deck, Readability Checker, LaTeX Math Preview, Text Analyzer, Text Cleaner.
-- **Separate Visual Workspaces (`Design`, `Business`, `Text`):**
-  - **Whiteboard Studio** (`whiteboard-studio`), **Visio & Flowchart Studio** (`visio-studio`, 19 stencils + smart elbow connectors), **Retro & Sticky Board** (`sticky-board`), **Org Chart Builder** (`org-chart-studio`), **Visual Mind Map Canvas** (`visual-mindmap`).
-  - All 5 share `window.ISK_BOARD` with inline rename, **Save (`Ctrl+S`)**, **Auto-Drafts & Versions**, **Export** (`PNG 1×/2×/Transparent`, `JPG`, full-vector `SVG`, `PDF`, `Copy PNG`, `JSON`), **Import** (Open/Merge JSON, Image/SVG, drag & drop), Lock, Center, Tidy Grid, Focus Fullscreen, and `● Record` handoff into Screen/Mic/Cam Recorder.
-- **Developer Tools (`15 tools`):**
-  - **HTTP / REST / SOAP Request Studio (`api-tester`)** — Postman / Hoppscotch / SoapUI-inspired client with Collections, Environments (`{{var}}`), History, SOAP 1.1 & 1.2, offline WSDL Parser, safe assertions (no `eval`), Local Mock/Echo Engine, honest Live `fetch()` CORS handling, and `cURL` / `fetch()` / `Axios` / Python `requests` export.
-  - Regex Tester, Diff Checker, Code → Flowchart/Sequence, JSON → TS/Zod/Schema/Go, IPv4 CIDR Calc, SQL Formatter, YAML ⇄ JSON, Cron Builder, cURL Converter, Markdown Table Builder, CSS Flexbox/Grid Playground, UUID/ULID/Nano ID, JWT Decoder, Encoders/HMAC.
-- **Plus:** Images (11), Data (6), Files (4), Utilities incl. Styled/UPI/Batch QR & Barcodes (8), Business incl. GST Invoices/Quotes/Receipts/CRM Hub/Kanban/Gantt/ATS Resume PDF (15), Social (5), Security incl. AES-256-GCM & TOTP (4), and Media incl. Whiteboard+Audio Recorder & GIF maker (5).
+- **Photo & Image Studio Pro (`studio-photo.js`):** Photoshop-style multi-layer editor with 16 blend modes, 5-point Catmull-Rom Tone Curve LUT, live RGB histogram, 12-tool rail (Move, Crop, Brush, Eraser, Bucket, Magic Wand, Text, Rect, Oval, Arrow, Privacy Pixelate, Eyedropper), Exposure/Highlights/Shadows/Warmth/Tint/Hue/Vibrance/Sharpness/Blur/Grain/Vignette/Fade/Duotone/Sketch/Pixel/Posterize, Device Mockups, White BG removal, Watermark, Before/After Split Compare, `.iskimg` Save/Load, and export to `PNG / JPG / WebP / ICO / PDF / ZIP-of-layers`.
+- **PDF Master Workbench (`studio-pdf-hub.js`):** Load **one PDF once** and switch across Stamp/Watermark/Numbers, Rotate/Reverse/Range Extract, Metadata/Link Scrub, Text/PNG ZIP Export, plus 1-click handoffs into **PDF Editor Studio** and **Protect PDF**.
+- **Data & Spreadsheet Studio Pro (`studio-data.js`):** Excel/SQLite-style editable grid (CSV/TSV/JSON/NDJSON auto-detect), Sort/Filter/Dedupe/Trim/Transpose/Undo, Pivot + heatmap, 5 SVG chart types, Column Profile, Mask/Left Join & 10-format converter (`CSV/TSV/JSON/NDJSON/YAML/SQL/MD/HTML/XML/TypeScript`).
+- **Developer Workbench Pro (`studio-dev.js`):** Multi-step Transform Pipeline, live Regex Lab, JWT + HS256 Verify, Hash/HMAC Studio, Encoding Matrix & UUID/ULID/Cron tools.
+- **Audio Studio Pro (`studio-audio.js`):** Audacity-style DAW with waveform drag-select Trim/Cut/Copy/Paste/Silence/Fade/Normalize/DC/Reverse, 5-band Graphic EQ, Echo, Procedural Reverb, Noise Gate, live spectrogram, Peak/RMS/Clip meters, Video→Audio import & 16/24-bit/Mono 16kHz WAV export.
+- **Video & GIF Studio Pro (`studio-media.js`):** Timeline trim, live canvas filters, PNG/JPG/WebP capture, Storyboard Contact Sheet, Batch Frames → ZIP, Animated GIF89a (boomerang/FPS) & audio WAV extract.
+- **Design & CSS Studio Pro (`studio-design.js`):** Live UI component stage, WCAG AA/AAA, 50–900 Tailwind scale, Elevated/Glass/Neu/Brutalism surfaces, Radius/Blur/Shadow/Type Ratio & `:root` CSS / Tailwind JSON export.
+- **Security & File Lab Pro (`studio-security.js`):** AES-256-GCM Vault (PBKDF2 120k), ECDSA P-256 Key Pair + Sign/Verify, SHA Checksum Verifier, CSPRNG Passwords, PII Redactor & Magic-Byte File Inspector.
+
+## Category Highlights (All 158 Tools)
+
+- **PDF Studio & Security (22 tools):**
+  - **PDF Studio & Editor (`pdf-editor`)** — desktop-class dual-layer `pdf.js` + `pdf-lib` workbench: thumbnails with edit badges & drag-reorder, multi-PDF append, Blank A4, visual *Edit Existing Text*, true 2× DPI rasterized Redaction, shapes/arrows/highlight/underline/strike/whiteout/pen/marker/eraser/comment/link/image/signature modal, CropBox trim, Header/Footer/Page Numbers/Watermark/Border, metadata scrub, Search (`Ctrl+F`), Undo/Redo, range & Split ZIP export, and `Export & Protect →` handoff.
+  - **Pro PDF Pack (`pdf-pro.js`):** Compare PDFs (pixel-diff overlay/side-by-side/blend), Booklet & N-up Imposition, Merge Front & Back Scans, Metadata/Bookmarks/Attachments Editor, PDF Link Auditor, PDF Page Resize, PDF Table Extractor → CSV, HTML/Markdown/CSV/Text → PDF, Signature Extractor.
+  - **Protect & Unlock (`pdf-security.js`):** pure-JS ISO 32000-1 `RC4-128` encrypt & lossless decrypt + `pdf.js` AES-128/256 fallback, plus Merge, Split, Compress, Page Numbers, Form Filler, PDF → JPG/PNG, Images → PDF, Text Extractor, Watermark & Quick Sign.
+- **Images (17 tools):** Device & Browser Mockup, Stitch Screenshots, Split Image into Grid/Tiles (ZIP), Document Deskew & Scan Boost, White Background Remover, Photo Filters & Privacy Redact — plus Compressor, Photo Editor, Screenshot Studio, Watermark, Collage, Palette, Resizer, Cropper, BG Remover, EXIF Stripper, SVG→PNG.
+- **Data (13 tools):** CSV Pivot Table (with heatmap), CSV Table Join, Table Transposer, Column Anonymizer, Descriptive Statistics (SVG box-plot/histogram), Random Sample Picker, GeoJSON Map Preview — plus JSON Studio, JSONPath, XML⇄JSON, CSV Studio, Analyzer & Mock Data.
+- **Developer (21 tools):** HTML/CSS/JS Minifier & Beautifier, HTTPie Generator, Semver Parser & Range Tester, Text ↔ Binary/Hex/Octal/ASCII, UTM Cleaner, JSON Structural/Webhook Diff — plus REST/SOAP API Studio, Regex, Diff, Flowchart/Sequence, TS/Zod/Go Schema Gen, CIDR, SQL, YAML, Cron, cURL, MD Table, Flexbox/Grid, UUID/ULID, JWT & Encoders.
+- **Text (14) & Files (6):** Word Studio (`.docx`), Notespad, **EPUB Reader (`JSZip`)**, Word Frequency/Density, Case Converter Suite, Line Tools, **Bulk File Renamer → ZIP**, **Standalone Hex Viewer**, Markdown/Slides/Mind Maps/LaTeX/ZIP/Batch/Duplicate Finder.
+- **Design (12):** Whiteboard, Visio (19 stencils), Sticky/Retro Board, **SVG Optimizer**, **Glass/Neu/Brutalism CSS**, **Local Font Inspector**, Color/CVD/APCA, Gradients, SVG Waves, Favicons, Box Shadow, Type Scale.
+- **Security (6), Business (16), Utilities (9), Social (7), Media (7):** **RSA/ECDSA Key Pair Generator (PEM)**, **File Checksum Verifier (MD5/SHA-1/256/512)**, **ROI/ROAS/CTR/CPM/CPC/Commission/CAGR**, **Age & Date-Diff**, **Thread Splitter**, **Hashtag Formatter**, **Extract Audio from Video (WAV)**, **Audio FX & Spectrogram Studio** — alongside AES-256, TOTP, Invoices/GST/CRM, QR/UPI/Barcodes & Screen/Whiteboard+Audio Recorder.
 
 ## Run Locally
 

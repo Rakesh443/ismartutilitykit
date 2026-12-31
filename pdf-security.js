@@ -504,7 +504,12 @@
       if (!lastProtectedBlob) return;
       ctx.sendTo('pdf-unlock', { pdfBytes: lastProtectedBlob, fileName: fileName.replace(/\.pdf$/i, '') + '-protected.pdf' }, 'Loaded encrypted PDF in Unlock PDF');
     };
-    if (ctx.droppedFile) ctx.droppedFile.arrayBuffer().then((ab) => setFile(new Uint8Array(ab), ctx.droppedFile.name));
+    if (ctx.handoff?.pdfBytes) {
+      Promise.resolve(ctx.handoff.pdfBytes.arrayBuffer ? ctx.handoff.pdfBytes.arrayBuffer() : ctx.handoff.pdfBytes)
+        .then((ab) => setFile(new Uint8Array(ab), ctx.handoff.fileName || 'edited.pdf'));
+    } else if (ctx.droppedFile) {
+      ctx.droppedFile.arrayBuffer().then((ab) => setFile(new Uint8Array(ab), ctx.droppedFile.name));
+    }
   };
 
   // ==================== TOOL 2: UNLOCK PDF (PASSWORD REMOVER) ====================

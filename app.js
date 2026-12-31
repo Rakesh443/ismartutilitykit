@@ -261,25 +261,25 @@
             <span class="badge-pill">${D.TOOLS.length} working studios · 0 uploads</span>
           </div>
           <div class="hero-notice">
-            <span>⚡</span>
-            <span><strong>iSmartUtilityKit v3.2</strong> — added <strong>PDF Password Protect &amp; Unlock</strong> (real ISO 32000-1 RC4-128 + lossless decrypt + AES fallback), <strong>Word / Document Studio</strong> (real <code>.docx</code> import/export), and <strong>Notespad Studio</strong> — alongside Whiteboard, Visio, Mind Map &amp; REST/SOAP API Studio.</span>
+            <span>🚀</span>
+            <span><strong>iSmartUtilityKit v4.0</strong> — launched <strong>8 desktop-class All-in-One Pro Studios</strong> (Photoshop-style <strong>Photo Studio Pro</strong>, Audacity-style <strong>Audio Studio Pro</strong>, <strong>Video &amp; GIF Pro</strong>, Excel-style <strong>Data Studio Pro</strong>, <strong>Dev Workbench Pro</strong>, <strong>Design &amp; CSS Pro</strong>, <strong>Security Vault Pro</strong> &amp; <strong>PDF Master Workbench</strong>) — while keeping all 150 single-purpose tools intact!</span>
           </div>
-          <div class="hero-brand-line">iSmartUtilityKit. <span class="badge-pill badge-yellow">v3.2 · Local-first</span></div>
+          <div class="hero-brand-line">iSmartUtilityKit. <span class="badge-pill badge-yellow">v4.0 · 158 offline tools</span></div>
           <h1 class="hero-h1">${esc(t.heroTitle)}</h1>
           <div class="hero-subline">${esc(t.heroRight)} <span class="hl-yellow">${esc(t.heroWord)}</span></div>
           <p class="hero-copy">${esc(t.heroCopy)}</p>
           <div class="hero-actions">
             <a href="#/tools" class="btn-yellow">All ${D.TOOLS.length} tools</a>
-            <a href="#/tool/word-processor" class="btn btn-dark">Word Studio</a>
-            <a href="#/tool/notes-pad" class="btn">Notespad</a>
-            <a href="#/tool/pdf-protect" class="btn">Protect PDF</a>
+            <a href="#/tool/photo-studio-pro" class="btn btn-dark">Photo Studio Pro</a>
+            <a href="#/tool/audio-studio-pro" class="btn">Audio DAW Pro</a>
+            <a href="#/tool/data-studio-pro" class="btn">Data Studio Pro</a>
           </div>
           <div class="drop-zone" id="heroDropZone" tabindex="0" role="button" aria-label="Universal file drop zone">
             <span class="drop-tag">Universal drop</span>
             <div class="drop-plus-tile">+</div>
             <div class="drop-zone-body">
               <strong>Drop anything — we’ll pick the right studio.</strong>
-              <p>Images, PDFs, DOCX, CSV, JSON, XML, SQL, YAML, ZIP, SVG, Markdown, LaTeX, Audio, or Video. Nothing leaves this device.</p>
+              <p>Images, PDFs, DOCX, EPUB, CSV, JSON, XML, SQL, YAML, ZIP, SVG, Markdown, Audio, or Video. Nothing leaves this device.</p>
               <div class="drop-zone-actions">
                 <label class="btn btn-sm btn-yellow" onclick="event.stopPropagation()">Choose file<input type="file" id="heroFileInp" class="sr-only"></label>
                 <button type="button" class="btn btn-sm" id="heroPasteBtn">Paste <kbd class="kbd">Ctrl V</kbd></button>
@@ -289,17 +289,17 @@
         </div>
 
         <aside class="card highlights-panel">
-          <div class="hp-head"><strong>What’s New in v3.2</strong><span class="badge-pill badge-yellow">${D.TOOLS.length} tools</span></div>
-          <div class="hp-sub">PDF security, Word/Notespad &amp; separate visual workspaces</div>
+          <div class="hp-head"><strong>8 All-in-One Pro Studios (v4.0)</strong><span class="badge-pill badge-yellow">${D.TOOLS.length} tools</span></div>
+          <div class="hp-sub">Full multi-panel desktop workbenches · zero uploads</div>
           <div class="hp-grid">
-            <a href="#/tool/pdf-protect" class="hp-tile">${catTileHtml('pdf')}<strong>Protect PDF</strong><span>RC4-128 User/Owner passwords &amp; permissions.</span></a>
-            <a href="#/tool/pdf-unlock" class="hp-tile">${catTileHtml('pdf')}<strong>Unlock PDF</strong><span>Lossless RC4 decrypt + pdf.js AES fallback.</span></a>
-            <a href="#/tool/word-processor" class="hp-tile">${catTileHtml('text')}<strong>Word Studio (.docx)</strong><span>Rich editor, tables, Outline, PDF &amp; real .docx.</span></a>
-            <a href="#/tool/notes-pad" class="hp-tile">${catTileHtml('text')}<strong>Notespad Studio</strong><span>Tags, pin, Checklist, Find/Replace &amp; PDF export.</span></a>
-            <a href="#/tool/visio-studio" class="hp-tile">${catTileHtml('design')}<strong>Visio &amp; Flowcharts</strong><span>19 stencils, smart elbows, Drafts &amp; SVG/PDF.</span></a>
-            <a href="#/tool/whiteboard-studio" class="hp-tile">${catTileHtml('design')}<strong>Whiteboard Studio</strong><span>Pen, Highlighter, Stickies &amp; Focus Mode.</span></a>
-            <a href="#/tool/api-tester" class="hp-tile">${catTileHtml('developer')}<strong>HTTP / REST / SOAP</strong><span>WSDL parser, Tests, Code gen &amp; Mock Echo.</span></a>
-            <a href="#/tool/sticky-board" class="hp-tile">${catTileHtml('design')}<strong>Sticky &amp; Mind Map</strong><span>SWOT, Retro, Org Chart &amp; curved Mind Maps.</span></a>
+            <a href="#/tool/photo-studio-pro" class="hp-tile">${catTileHtml('images')}<strong>Photo Studio Pro</strong><span>Layers, blend modes, curves, histogram &amp; 6 exports.</span></a>
+            <a href="#/tool/pdf-workbench" class="hp-tile">${catTileHtml('pdf')}<strong>PDF Workbench Pro</strong><span>One persistent PDF across stamp, scrub, edit &amp; protect.</span></a>
+            <a href="#/tool/data-studio-pro" class="hp-tile">${catTileHtml('data')}<strong>Data Studio Pro</strong><span>Editable grid, pivot, 5 charts, stats &amp; 10 formats.</span></a>
+            <a href="#/tool/dev-studio-pro" class="hp-tile">${catTileHtml('developer')}<strong>Dev Workbench Pro</strong><span>Pipelines, regex, JWT+HS256, hash, encode &amp; Cron.</span></a>
+            <a href="#/tool/audio-studio-pro" class="hp-tile">${catTileHtml('media')}<strong>Audio Studio Pro</strong><span>Waveform DAW, 5-band EQ, reverb, echo &amp; spectrogram.</span></a>
+            <a href="#/tool/media-video-pro" class="hp-tile">${catTileHtml('media')}<strong>Video &amp; GIF Pro</strong><span>Trim, filters, storyboard, GIF89a &amp; audio WAV.</span></a>
+            <a href="#/tool/design-css-pro" class="hp-tile">${catTileHtml('design')}<strong>Design &amp; CSS Pro</strong><span>Live UI tokens, WCAG, 50–900 &amp; Glass/Neu/Brutal.</span></a>
+            <a href="#/tool/security-files-pro" class="hp-tile">${catTileHtml('security')}<strong>Security Vault Pro</strong><span>AES-256, ECDSA Sign/Verify, SHA, PII &amp; hex lab.</span></a>
           </div>
           <div class="hp-foot"><span>Zero trackers · zero ads</span><a href="#/tools" class="inline-link">Explore all →</a></div>
         </aside>
@@ -373,7 +373,7 @@
         <div class="footer-links">
           ${D.CATS.map((c) => `<a href="#/cat/${c.id}">${esc(catLabel(c.id))}</a>`).join('')}
         </div>
-        <div class="small muted">iSmartUtilityKit v3.2 · Offline bundled with pdf-lib, pdf.js, JSZip, qrcode-generator, and gifenc. Zero runtime CDN dependencies.</div>
+        <div class="small muted">iSmartUtilityKit v4.0 · Offline bundled with pdf-lib, pdf.js, JSZip, qrcode-generator, and gifenc. Zero runtime CDN dependencies.</div>
       </footer>
     </div>`;
 
@@ -510,7 +510,7 @@
 
   function renderAbout(box) {
     box.innerHTML = `<div class="page-wrap"><div class="studio-card">
-      <h1 style="margin:0">About iSmartUtilityKit v3.2</h1>
+      <h1 style="margin:0">About iSmartUtilityKit v4.0</h1>
       <p style="margin:0;color:var(--ink-2)">An all-in-one, local-first utility suite featuring <strong>${D.TOOLS.length} working client-side studios</strong> across ${D.CATS.length} categories, a shared <strong>Business CRM Hub</strong> (clients, product catalog, saved drafts, auto-numbering), real <strong>PDF Protect/Unlock</strong>, real <strong>.docx Word Studio</strong>, <strong>Notespad</strong>, separate visual diagram tools, one-click <strong>Tool Chaining</strong>, full JSON backup/restore, and zero external CDN dependencies.</p>
       <div class="ws-list">
         <div class="ws-row"><strong>PDF creation, forms &amp; numbering</strong><span class="mono small">pdf-lib (vendored offline)</span></div>
